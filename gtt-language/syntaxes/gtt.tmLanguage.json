@@ -1,0 +1,33 @@
+{
+    "scopeName": "source.gtt",
+    "patterns": [
+        { "include": "#comments" },
+        { "include": "#groups" },
+        { "include": "#key-values" }
+    ],
+    "repository": {
+        "comments": {
+            "name": "comment.line.number-sign.gtt",
+            "match": "#.*$"
+        },
+        "groups": {
+            "begin": "^\\s*([\\w\\u4e00-\\u9fa5]+)\\s*\\{",
+            "beginCaptures": {
+                "1": { "name": "entity.name.section.gtt" }
+            },
+            "end": "^\\s*\\}",
+            "patterns": [
+                { "include": "#comments" },
+                { "include": "#key-values" }
+            ]
+        },
+        "key-values": {
+            "name": "meta.key-value.gtt",
+            "match": "^\\s*([\\w\\u4e00-\\u9fa5]+)\\s*=\\s*(.*)$",
+            "captures": {
+                "1": { "name": "variable.other.key.gtt" },
+                "2": { "name": "string.unquoted.value.gtt" }
+            }
+        }
+    }
+}

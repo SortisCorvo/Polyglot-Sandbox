@@ -1,0 +1,49 @@
+{
+    "name": "game-Text",
+    "displayName": "GTT language",
+    "description": "个人学习用途开发的gtt文件扩展",
+    "version": "0.0.1",
+    "icon": "icon/gtt.png",
+    "engines": {
+        "vscode": "^1.105.0"
+    },
+    "categories": [
+        "Programming Languages"
+    ],
+    "main": "./extension.js",
+    "contributes": {
+        
+        "commands": [
+            {
+                "command": "gtt.Language",
+                "title": "GTT: Language"
+            }
+        ],
+        "languages": [
+            {
+                "id": "gtt",
+                "extensions": [".gtt"],
+                "aliases": ["GTT", "gtt"],
+                "configuration": "./language/language-configuration.json",
+                "icon": {
+                    "light": "./icons/gtt.svg",
+                    "dark": "./icons/gtt.svg"
+                }
+            }
+        ],
+        "grammars": [
+            {
+                "language": "gtt",
+                "scopeName": "source.gtt",
+                "path": "./syntaxes/gtt.tmLanguage.json"
+            }
+        ],
+        "iconThemes": [
+            {
+                "id": "gtt-icon",
+                "label": "GTT File Icons",
+                "path": "./icon-theme.json"
+            }
+        ]
+    }
+}
